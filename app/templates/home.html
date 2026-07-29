@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card-container">
+    <!-- Form Section -->
+    <div class="form-section">
+        <h2><i class="fa-solid fa-sliders"></i> Enter Student Details</h2>
+
+        <form method="POST" action="/predict">
+            <div class="form-grid">
+                <!-- CGPA -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-circle-dot"></i> Cumulative GPA (CGPA)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-graduation-cap input-icon"></i>
+                        <input type="text" name="cgpa" placeholder="e.g. 8.45" required>
+                    </div>
+                    <span class="hint">Enter score on a scale of 0 - 10</span>
+                </div>
+
+                <!-- Internships -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-briefcase"></i> Internships Completed</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-folder input-icon"></i>
+                        <input type="number" name="internships" placeholder="e.g. 2" required>
+                    </div>
+                    <span class="hint">Number of relevant work stints</span>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-diagram-project"></i> Projects Completed</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-gear input-icon"></i>
+                        <input type="number" name="projects" placeholder="e.g. 3" required>
+                    </div>
+                    <span class="hint">Technical projects in your portfolio</span>
+                </div>
+
+                <!-- Active Backlogs -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-triangle-exclamation"></i> Active Backlogs</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-circle-question input-icon"></i>
+                        <input type="number" name="backlogs" placeholder="e.g. 0" required>
+                    </div>
+                    <span class="hint">Number of backlogs yet to clear</span>
+                </div>
+
+                <!-- Extracurriculars -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-people-group"></i> Extracurriculars</label>
+                    <div class="select-wrapper">
+                        <i class="fa-solid fa-globe select-icon"></i>
+                        <select name="extracurriculars">
+                            <option value="Yes">Yes, active participation</option>
+                            <option value="No">No participation</option>
+                        </select>
+                    </div>
+                    <span class="hint">Sports, clubs, or leadership roles</span>
+                </div>
+
+                <!-- Communication Rating -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-comments"></i> Communication Rating</label>
+                    <div class="select-wrapper">
+                        <i class="fa-solid fa-bullhorn select-icon"></i>
+                        <select name="communication">
+                            <option value="Excellent">Excellent / Professional</option>
+                            <option value="Good">Good</option>
+                            <option value="Average">Average</option>
+                        </select>
+                    </div>
+                    <span class="hint">Self-assessment rating</span>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fa-solid fa-play"></i> Predict Placement Status
+            </button>
+        </form>
+    </div>
+
+    <!-- Preview / Awaiting Input Section -->
+    <div class="preview-section">
+        <div class="preview-box">
+            <div class="chart-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3>Awaiting Input</h3>
+            <p>Fill in your parameters and click predict to calculate.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
